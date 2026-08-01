@@ -52,7 +52,7 @@ export const projects: Project[] = [
   demo: "https://maltahubinfo.netlify.app/#apps",
   highlight: true,
   domain: "Web Development & Community Resources",
-}
+},
 ];
 
 export const certifications: Certification[] = [
