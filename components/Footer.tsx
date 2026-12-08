@@ -5,7 +5,7 @@ export default function Footer() {
         © {new Date().getFullYear()} Nilson Marques do Nascimento
       </span>
       <span className="font-mono text-xs text-muted">
-        Built with Next.js · TypeScript · Tailwind
+        Security learning in public · Built with Next.js, TypeScript and Tailwind
       </span>
     </footer>
   );

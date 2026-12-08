@@ -1,69 +1,46 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+const sections = [
+  ["notes", "Learning Notes"],
+  ["projects", "Labs"],
+  ["skills", "Skills"],
+  ["experience", "Experience"],
+  ["contact", "Contact"],
 ];
 
 export default function Navbar() {
-  const [dark, setDark] = useState(true);
-  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState("dark");
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (dark) root.classList.add("dark");
-    else root.classList.remove("dark");
-  }, [dark]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const saved = localStorage.getItem("portfolio-theme");
+    if (saved === "light") {
+      document.documentElement.classList.remove("dark");
+      setTheme("light");
+    }
   }, []);
 
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-surface/90 dark:bg-ink/90 backdrop-blur-md border-b border-border dark:border-border-dark"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#"
-          className="font-mono text-sm text-accent font-medium tracking-tight"
-        >
-          NM<span className="animate-blink">_</span>
-        </a>
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.classList.toggle("dark", next === "dark");
+    localStorage.setItem("portfolio-theme", next);
+    setTheme(next);
+  }
 
-        {/* Links */}
-        <ul className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="text-sm text-muted dark:text-muted hover:text-ink dark:hover:text-paper transition-colors duration-200 font-medium"
-              >
-                {l.label}
-              </a>
-            </li>
+  return (
+    <header className="site-header">
+      <nav className="shell site-nav" aria-label="Main navigation">
+        <Link href="/" className="brand"><span aria-hidden="true">NM</span> Nilson Marques</Link>
+        <ul>
+          {sections.map(([id, label]) => (
+            <li key={id}><Link href={`/#${id}`}>{label}</Link></li>
           ))}
         </ul>
-
-        {/* Dark toggle */}
-        <button
-          onClick={() => setDark(!dark)}
-          aria-label="Toggle dark mode"
-          className="w-9 h-9 rounded-full border border-border dark:border-border-dark flex items-center justify-center text-sm hover:border-accent transition-colors duration-200"
-        >
-          {dark ? "☀" : "◑"}
+        <button type="button" className="theme-toggle" onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
+          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
         </button>
       </nav>
     </header>

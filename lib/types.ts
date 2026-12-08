@@ -1,8 +1,7 @@
 export interface Skill {
   name: string;
-  category: "frontend" | "backend" | "security" | "tools" | "learning";
-  level: number; // 1-5
-  icon: string;
+  category: "security" | "tools" | "frameworks" | "foundation";
+  detail: string;
 }
 
 export interface Project {
@@ -21,6 +20,7 @@ export interface Certification {
   issuer: string;
   year: string;
   topics: string[];
+  status?: "completed" | "in-progress";
 }
 
 export interface Education {

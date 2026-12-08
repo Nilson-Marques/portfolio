@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nilson Marques — Front-end Developer",
+  title: "Nilson Marques | Cybersecurity Portfolio",
   description:
-    "Junior Web Developer specialising in React, Next.js and Node.js, with a security-first mindset. Based in Malta.",
+    "Cybersecurity labs and learning notes from Nilson Marques, an aspiring security analyst based in Malta.",
   keywords: ["front-end developer", "React", "Next.js", "TypeScript", "cybersecurity", "Malta"],
   authors: [{ name: "Nilson Marques do Nascimento" }],
   openGraph: {
-    title: "Nilson Marques — Front-end Developer",
-    description: "Security-aware developer building clean, accessible web apps.",
+    title: "Nilson Marques | Cybersecurity Portfolio",
+    description: "Cybersecurity labs and learning notes from Nilson Marques.",
     type: "website",
   },
 };
@@ -21,7 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="bg-surface dark:bg-ink font-sans text-ink dark:text-paper antialiased transition-colors duration-300">
+      <body className="font-sans antialiased">
         {children}
       </body>
     </html>

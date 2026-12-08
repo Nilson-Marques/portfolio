@@ -1,59 +1,44 @@
-# Nilson Marques — Portfolio
+# Nilson Marques — Cybersecurity Portfolio
 
-Personal portfolio site built with **Next.js 14 · TypeScript · Tailwind CSS**.
+Personal portfolio presenting Nilson's transition into cybersecurity, ongoing study and practical lab work. Built with Next.js 14, TypeScript and Tailwind CSS.
 
-## Stack
+## Focus
 
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript (strict mode)
-- **Styling**: Tailwind CSS + custom design tokens
-- **Fonts**: Syne (display) + JetBrains Mono (code)
+- Security operations, SIEM and incident response
+- Cloud security and AWS IAM
+- CompTIA Security+ SY0-701 exam preparation
+- GDPR, DORA, NIS2 and ISO 27001 as current study areas
+- Practical work with Wazuh, Wireshark, Linux and Python
 
-## Getting started
+The site distinguishes completed courses from study in progress. GDPR, DORA, NIS2 and ISO 27001 are presented as learning topics, not qualifications held.
+
+## Run locally
 
 ```bash
-# Install dependencies
 npm install
-
-# Run dev server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open http://localhost:3000/portfolio.
 
 ## Project structure
 
-```
-portfolio/
-├── app/
-│   ├── layout.tsx       # Root layout + metadata
-│   ├── page.tsx         # Home page (assembles sections)
-│   └── globals.css      # Tailwind + font imports
-├── components/
-│   ├── Navbar.tsx       # Fixed nav + dark mode toggle
-│   ├── Hero.tsx         # Typewriter hero section
-│   ├── Skills.tsx       # Filterable skills grid
-│   ├── Projects.tsx     # Project cards
-│   ├── Experience.tsx   # Work + education + certs
-│   ├── Contact.tsx      # Contact CTA
-│   └── Footer.tsx
-└── lib/
-    ├── data.ts          # All your real portfolio data
-    └── types.ts         # TypeScript interfaces
+```text
+app/            Next.js App Router, page and metadata
+components/     Portfolio sections and navigation
+lib/data.ts     Portfolio content and learning record
+lib/types.ts    TypeScript data types
+public/         Static assets
 ```
 
-## Customising
+Update `lib/data.ts` as new labs, training and evidence are completed.
 
-All your data lives in `lib/data.ts` — update projects, skills,
-certifications, and contact info there. Types are in `lib/types.ts`.
+## Publish a learning note
 
-## Deploying
+Add an entry to `lib/notes.ts` with a unique lowercase, hyphenated slug, a topic, a title, a short summary and one or more sections. Preview locally, then commit and deploy. Each published note has its own shareable URL under `/portfolio/notes/`.
+
+## Build
 
 ```bash
-# Vercel (recommended — free)
-npx vercel
-
-# Or build for any host
 npm run build
-npm start
 ```
