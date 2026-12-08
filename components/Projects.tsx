@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { projects, contact } from "@/lib/data";
 
 const statusLabel = {
@@ -42,6 +43,14 @@ export default function Projects() {
 
             <p className="text-muted text-sm leading-relaxed flex-1">{project.description}</p>
 
+            {project.screenshot && (
+              <Image
+                src={project.screenshot.image}
+                alt={project.screenshot.alt}
+                className="h-auto w-full rounded-lg border border-border dark:border-border-dark"
+              />
+            )}
+
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <span key={tag} className="text-xs px-2.5 py-1 bg-border/50 dark:bg-border-dark/70 rounded-full text-muted font-mono">
@@ -49,6 +58,12 @@ export default function Projects() {
                 </span>
               ))}
             </div>
+
+            {project.github && (
+              <a href={project.github} className="self-start text-sm font-medium text-accent underline underline-offset-4">
+                View {project.title} on GitHub
+              </a>
+            )}
           </article>
         ))}
       </div>

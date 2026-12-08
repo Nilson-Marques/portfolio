@@ -1,3 +1,4 @@
+import wazuhDashboard from "@/public/wazuh-endpoint-telemetry.png";
 import type { Skill, Project, Certification, Education, Experience } from "./types";
 
 export const skills: Skill[] = [
@@ -31,8 +32,13 @@ export const projects: Project[] = [
   },
   {
     title: "Wazuh SOC Home Lab",
+    github: "https://github.com/Nilson-Marques/wazuh-soc-lab",
+    screenshot: {
+      image: wazuhDashboard,
+      alt: "Wazuh endpoint dashboard showing event counts, MITRE ATT&CK tactics, and compliance categories",
+    },
     description:
-      "Built a Wazuh SIEM lab in Google Cloud, enrolled a Windows endpoint and prepared a Windows security baseline for alert validation. The next step is documenting detection tests and response actions.",
+      "In my first hands-on SOC lab, I configured an Ubuntu VM in Google Cloud, enrolled a Windows endpoint, and verified that Wazuh received telemetry. The dashboard showed event counts, MITRE ATT&CK tactic mappings, and compliance breakdowns.",
     tags: ["Wazuh", "SIEM", "Windows", "Google Cloud", "Detection"],
     status: "ongoing",
     highlight: true,

@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 export interface Skill {
   name: string;
   category: "security" | "tools" | "frameworks" | "foundation";
@@ -10,6 +12,7 @@ export interface Project {
   tags: string[];
   status: "live" | "ongoing" | "completed";
   github?: string;
+  screenshot?: { image: StaticImageData; alt: string };
   demo?: string;
   highlight?: boolean;
   domain?: string;
