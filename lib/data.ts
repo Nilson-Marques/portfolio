@@ -18,6 +18,17 @@ export const skills: Skill[] = [
 ];
 
 export const projects: Project[] = [
+   {
+  title: "Malta Hub",
+  description:
+    "A complete guide for foreigners living and working in Malta, covering jobs, relocation, cost of living, transport, essential services, useful apps, and Mediterranean lifestyle.",
+  tags: ["Next.js", "React", "Supabase", "Netlify", "Travel & Expat"],
+  status: "live",
+  github: "https://github.com/Nilson-Marques",
+  demo: "https://maltahubinfo.netlify.app/#apps",
+  highlight: true,
+  domain: "Web Development & Community Resources",
+  },
   {
     title: "Wazuh SOC Home Lab",
     description:
@@ -51,6 +62,7 @@ export const projects: Project[] = [
     status: "ongoing",
     domain: "Continuous learning",
   },
+
 ];
 
 export const certifications: Certification[] = [
