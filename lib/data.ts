@@ -31,16 +31,16 @@ export const projects: Project[] = [
   domain: "Web Development & Community Resources",
   },
   {
-    title: "Wazuh SOC Home Lab",
+    title: "Wazuh SOC Lab: Custom Mshta Detection",
     github: "https://github.com/Nilson-Marques/wazuh-soc-lab",
     screenshot: {
       image: wazuhDashboard,
       alt: "Wazuh endpoint dashboard showing event counts, MITRE ATT&CK tactics, and compliance categories",
     },
     description:
-      "In my first hands-on SOC lab, I configured an Ubuntu VM in Google Cloud, enrolled a Windows endpoint, and verified that Wazuh received telemetry. The dashboard showed event counts, MITRE ATT&CK tactic mappings, and compliance breakdowns.",
-    tags: ["Wazuh", "SIEM", "Windows", "Google Cloud", "Detection"],
-    status: "ongoing",
+      "I collected Sysmon process-creation events from a Windows 11 endpoint in Wazuh on Google Cloud. When the default rules did not alert on a benign test, I wrote and validated a custom rule that generated a level 12 alert for script execution via mshta.exe (MITRE ATT&CK T1218.005).",
+    tags: ["Wazuh", "SIEM", "Sysmon", "Google Cloud", "MITRE ATT&CK"],
+    status: "completed",
     highlight: true,
     domain: "Security operations",
   },
