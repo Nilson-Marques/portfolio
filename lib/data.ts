@@ -19,6 +19,16 @@ export const skills: Skill[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    title: "Wazuh SOC Lab: Custom Mshta Detection",
+    github: "https://github.com/Nilson-Marques/wazuh-soc-lab#verified-alert",
+    description:
+      "Sysmon recorded my mshta.exe test on Windows 11, but Wazuh’s default rules raised no alert. I wrote rule 100100, repeated the test and verified a level 12 alert mapped to MITRE ATT&CK T1218.005.",
+    tags: ["Wazuh", "Sysmon", "Windows 11", "MITRE ATT&CK"],
+    status: "completed",
+    highlight: true,
+    domain: "Detection engineering",
+  },
    {
   title: "Malta Hub",
   description:
