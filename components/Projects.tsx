@@ -59,7 +59,11 @@ export default function Projects() {
               ))}
             </div>
 
-            {project.github && (
+            {project.demo ? (
+              <a href={project.demo} className="self-start text-sm font-medium text-accent underline underline-offset-4">
+                Visit {project.title}
+              </a>
+            ) : project.github && (
               <a href={project.github} className="self-start text-sm font-medium text-accent underline underline-offset-4">
                 View {project.title} on GitHub
               </a>
