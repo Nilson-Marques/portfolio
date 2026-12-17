@@ -55,6 +55,16 @@ export const projects: Project[] = [
     domain: "Security operations",
   },
   {
+    title: "Wazuh SOC Lab: Custom Mshta Detection",
+    github: "https://github.com/Nilson-Marques/wazuh-soc-lab#verified-alert",
+    description:
+      "I collected Sysmon process-creation events from a Windows 11 endpoint in Wazuh on Google Cloud. When the default rules did not alert on a benign test, I wrote and validated a custom rule that generated a level 12 alert for script execution via mshta.exe (MITRE ATT&CK T1218.005).",
+    tags: ["Wazuh", "SIEM", "Sysmon", "Google Cloud", "MITRE ATT&CK"],
+    status: "completed",
+    highlight: true,
+    domain: "Security operations",
+  },
+  {
     title: "Network Traffic & Digital Forensics",
     description:
       "Analysed packet captures with Wireshark during practical forensics coursework, reviewing HTTP objects, DNS activity, TLS server names and suspicious indicators.",
